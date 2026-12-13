@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beat Clicker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="dashboard">
+    <!-- LEFT COLUMN: Tabbed Trophy Case & Studio Stats -->
+    <section class="panel side-panel">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="trophies-tab">
+          Trophies (<span id="trophy-count">0</span>/<span id="trophy-total">24</span>)
+        </button>
+        <button class="tab-btn" data-tab="stats-tab">Studio Stats</button>
+      </div>
+
+      <div id="trophies-tab" class="tab-content active">
+        <div id="achievements-list" class="achievements-grid"></div>
+      </div>
+
+      <div id="stats-tab" class="tab-content">
+        <div class="stat-box">
+          <p><strong>Total Vinyl Taps:</strong> <span id="stat-clicks">0</span></p>
+          <p><strong>Total Studio Gear Owned:</strong> <span id="stat-gear">0</span></p>
+          <p><strong>Click Upgrades Unlocked:</strong> <span id="stat-click-upg">0</span> / 9</p>
+          <p><strong>Beats Per Second:</strong> <span id="stat-bps">0.0</span></p>
+          <p><strong>Beats Per Click:</strong> <span id="stat-bpc">1</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER COLUMN: Spinning Vinyl Stage + Visual Gear Shelf -->
+    <section class="panel center-vinyl-panel">
+      <div class="stage-header">
+        <h1>Beat Clicker</h1>
+        <button id="studio-name-btn" class="studio-name-btn" title="Click to rename your studio">
+          Unnamed Studio &#9998;
+        </button>
+      </div>
+
+      <!-- Vinyl Wrapper with Orbiting Metronome Ring -->
+      <div class="vinyl-orbit-wrapper">
+        <div id="metronome-orbit" class="metronome-orbit"></div>
+        <button id="drum-pad" class="drum-pad" aria-label="Tap vinyl record">
+          <div class="vinyl-label"></div>
+        </button>
+      </div>
+
+      <div class="stats">
+        <p class="score-display"><span id="beats">0</span> Beats</p>
+        <p class="bps-display">
+          <span id="bps">0.0</span> per second &bull; <span id="bpc">1</span> per click
+        </p>
+      </div>
+
+      <!-- Live Visual Studio Gear Display (Like Cookie Clicker's Grandma/Factory Rows) -->
+      <div id="studio-visual-stage" class="studio-visual-stage"></div>
+
+      <div class="controls">
+        <button id="music-btn" class="small-btn">Music: ON</button>
+        <button id="save-btn" class="small-btn">Save</button>
+        <button id="reset-btn" class="small-btn danger">Reset</button>
+      </div>
+      <p class="music-credit">Background music &copy; C418. All rights reserved.</p>
+    </section>
+
+    <!-- RIGHT COLUMN: Store (Click Upgrades + Studio Gear) -->
+    <section class="panel right-panel">
+      <h2>Studio Store</h2>
+      <div class="store-scroll">
+        <h3 class="sub-heading">Click Upgrades</h3>
+        <div id="click-upgrades-list" class="click-upgrades-grid"></div>
+
+        <h3 class="sub-heading">Studio Gear (Auto-Beats)</h3>
+        <div id="upgrades-list" class="upgrades-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- On-Screen Save Notification Toast -->
+  <div id="save-toast" class="save-toast">Progress Saved!</div>
+
+  <!-- Gold Achievement Unlocked Popup Banner -->
+  <div id="achievement-toast" class="achievement-toast">
+    <div class="trophy-icon">&#127942;</div>
+    <div class="achievement-text">
+      <span class="achievement-tag">ACHIEVEMENT UNLOCKED</span>
+      <strong id="achievement-title">Soundcheck</strong>
+      <small id="achievement-desc">Tap the vinyl record once.</small>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
